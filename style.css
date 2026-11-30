@@ -1,0 +1,221 @@
+:root {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-monospace:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
+/* @link https://utopia.fyi/type/calculator?c=360,18,1.2,1440,24,1.25,10,3,&s=0.75|0.5|0.25,1.5|2|3|4|6,s-l&g=s,l,xl,12 */
+
+:root {
+  /* Step -3: 10.4167px → 12.288px */
+  --size-step--3: clamp(0.651rem, 0.6121rem + 0.1733vw, 0.768rem);
+  /* Step -2: 12.5px → 15.36px */
+  --size-step--2: clamp(0.7813rem, 0.7217rem + 0.2648vw, 0.96rem);
+  /* Step -1: 15px → 19.2px */
+  --size-step--1: clamp(0.9375rem, 0.85rem + 0.3889vw, 1.2rem);
+  /* Step 0: 18px → 24px */
+  --size-step-0: clamp(1.125rem, 1rem + 0.5556vw, 1.5rem);
+  /* Step 1: 21.6px → 30px */
+  --size-step-1: clamp(1.35rem, 1.175rem + 0.7778vw, 1.875rem);
+  /* Step 2: 25.92px → 37.5px */
+  --size-step-2: clamp(1.62rem, 1.3788rem + 1.0722vw, 2.3438rem);
+  /* Step 3: 31.104px → 46.875px */
+  --size-step-3: clamp(1.944rem, 1.6154rem + 1.4603vw, 2.9297rem);
+  /* Step 4: 37.3248px → 58.5938px */
+  --size-step-4: clamp(2.3328rem, 1.8897rem + 1.9693vw, 3.6621rem);
+  /* Step 5: 44.7898px → 73.2422px */
+  --size-step-5: clamp(2.7994rem, 2.2066rem + 2.6345vw, 4.5776rem);
+  /* Step 6: 53.7477px → 91.5527px */
+  --size-step-6: clamp(3.3592rem, 2.5716rem + 3.5005vw, 5.722rem);
+  /* Step 7: 64.4973px → 114.4409px */
+  --size-step-7: clamp(4.0311rem, 2.9906rem + 4.6244vw, 7.1526rem);
+  /* Step 8: 77.3967px → 143.0511px */
+  --size-step-8: clamp(4.8373rem, 3.4695rem + 6.0791vw, 8.9407rem);
+  /* Step 9: 92.876px → 178.8139px */
+  --size-step-9: clamp(5.8048rem, 4.0144rem + 7.9572vw, 11.1759rem);
+  /* Step 10: 111.4513px → 223.5174px */
+  --size-step-10: clamp(6.9657rem, 4.631rem + 10.3765vw, 13.9698rem);
+}
+
+:root {
+  --background: #1e1e2e;
+  --foreground: #cdd6f4;
+  --surface: #181825;
+  --selection-background: #353748;
+  --muted: #a6adc8;
+  --border: #45475a;
+  --pink: #f38ba8;
+  --green: #a6e3a1;
+  --yellow: #f9e2af;
+  --blue: #89b4fa;
+  --lavender: #cba6f7;
+  --teal: #94e2d5;
+}
+
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Prevent font size inflation */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+/* Remove default margin in favour of better control in authored CSS */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin-block-end: 0;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+/* Set core body defaults */
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* Set shorter line heights on headings and interactive elements */
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: 1.1;
+}
+
+/* Balance text wrapping on headings */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: var(--blue);
+}
+
+/* Make images easier to work with */
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Make sure textareas without a rows attribute are not tiny */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* Anything that has been anchored to should have extra scroll margin */
+:target {
+  scroll-margin-block: 5ex;
+}
+
+:where(body, h1, h2, h3, h4, p, figure, blockquote, dl, dd) {
+  margin-block: 0;
+}
+
+body {
+  font-size: var(--size-step-0);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  background-color: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  overflow-x: hidden;
+  margin: 0;
+  font-size-adjust: from-font;
+}
+
+p,
+blockquote {
+  max-width: 65ch;
+}
+
+h1 {
+  font-size: var(--size-step-6);
+  line-height: 1.1;
+  max-width: 25ch;
+}
+
+h2 {
+  font-size: var(--size-step-5);
+}
+
+h3 {
+  font-size: var(--size-step-4);
+}
+
+h4 {
+  font-size: var(--size-step-3);
+}
+
+h5 {
+  font-size: var(--size-step-2);
+}
+
+h6 {
+  font-size: var(--size-step-1);
+}
+
+.container {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.2rem;
+  padding-block: 3rem;
+}
+
+.flow > * + * {
+  margin-block-start: var(--flow-space, 1.5rem);
+}
+
+strong {
+  font-weight: 700;
+  color: var(--green);
+}
+
+footer {
+  --flow-space: 1rem;
+  font-size: var(--size-step--1);
+}
+
+footer .container {
+  border-top: 1px solid var(--border);
+}
